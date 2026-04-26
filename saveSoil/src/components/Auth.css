@@ -1,50 +1,77 @@
+/* ─── TOKENS (shared with Home.css) ─────────────────────────── */
 :root {
-  --red: #e63946;
-  --red-dark: #c1121f;
-  --red-soft: #ffe5e8;
-  --text: #1a1a1a;
-  --muted: #6b7280;
-  --border: #ececec;
-  --bg: #ffffff;
+  --white: #ffffff;
+  --off-white: #f8f9f7;
+  --surface: #f2f4f0;
+  --border: #e3e8e0;
+  --border-strong: #c8d4c4;
+
+  --green-900: #0d2010;
+  --green-800: #163520;
+  --green-700: #1e4d2e;
+  --green-600: #276640;
+  --green-500: #318054;
+  --green-400: #4a9e6e;
+  --green-100: #d4ead9;
+  --green-50:  #eaf4ec;
+
+  --red-600: #c0291a;
+  --red-500: #d93222;
+  --red-400: #e84a39;
+  --red-100: #fde8e6;
+  --red-50:  #fff4f3;
+
+  --text-primary:   #0d1f12;
+  --text-secondary: #3a5040;
+  --text-muted:     #7a9080;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
 }
 
+/* ─── PAGE SHELL ─────────────────────────────────────────────── */
 .auth-page {
   min-height: 100vh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
+  background: var(--off-white);
   background-image:
-    radial-gradient(circle at 10% 10%, rgba(230, 57, 70, 0.06), transparent 40%),
-    radial-gradient(circle at 90% 90%, rgba(230, 57, 70, 0.05), transparent 40%);
+    radial-gradient(circle at 12% 12%, rgba(49, 128, 84, 0.07), transparent 42%),
+    radial-gradient(circle at 88% 88%, rgba(49, 128, 84, 0.05), transparent 42%);
   padding: 24px;
-  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  color: var(--text);
+  font-family: 'Syne', 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-primary);
 }
 
+/* ─── CARD ───────────────────────────────────────────────────── */
 .auth-card {
   width: 100%;
-  max-width: 420px;
-  background: #ffffff;
+  max-width: 440px;
+  background: var(--white);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--red);
-  border-radius: 14px;
-  padding: 36px 32px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-top: 3px solid var(--green-700);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  box-shadow: 0 4px 24px rgba(13, 32, 16, 0.07);
 }
 
+/* ─── BRAND ──────────────────────────────────────────────────── */
 .auth-brand {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .auth-logo {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 12px;
-  border-radius: 50%;
-  background: var(--red-soft);
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: var(--radius-md);
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,37 +79,40 @@
 
 .auth-logo .leaf {
   display: block;
-  width: 22px;
-  height: 22px;
-  background: var(--red);
+  width: 20px;
+  height: 20px;
+  background: var(--green-700);
   border-radius: 0 100% 0 100%;
   transform: rotate(45deg);
 }
 
 .auth-brand h1 {
   margin: 0;
+  font-family: 'Syne', 'Segoe UI', sans-serif;
   font-size: 26px;
   font-weight: 700;
-  letter-spacing: -0.5px;
+  color: var(--green-800);
+  letter-spacing: -0.3px;
 }
 
-.auth-brand .accent {
-  color: var(--red);
-}
+.auth-brand h1 .accent { color: var(--red-500); }
 
 .auth-tagline {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 14px;
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
+/* ─── TABS ───────────────────────────────────────────────────── */
 .auth-tabs {
   display: flex;
-  background: #fafafa;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 4px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .tab {
@@ -90,60 +120,100 @@
   padding: 10px 12px;
   border: none;
   background: transparent;
-  font-size: 14px;
+  font-family: 'Syne', 'Segoe UI', sans-serif;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
-  border-radius: 8px;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .tab.active {
-  background: #ffffff;
-  color: var(--red);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  background: var(--white);
+  color: var(--green-700);
+  box-shadow: 0 1px 4px rgba(13, 32, 16, 0.09);
 }
 
+/* ─── FORM ───────────────────────────────────────────────────── */
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
+/* .field is used both as a plain div and as a label element */
 .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.field span {
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
+.field > span {
+  font-family: 'Syne', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
 }
 
 .field input {
   padding: 11px 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
+  font-family: 'Syne', 'Segoe UI', sans-serif;
   font-size: 14px;
-  background: #ffffff;
-  color: var(--text);
+  background: var(--white);
+  color: var(--text-primary);
   transition: border-color 0.15s, box-shadow 0.15s;
   outline: none;
+  width: 100%;
 }
 
 .field input:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 3px rgba(49, 128, 84, 0.13);
 }
 
+.field input::placeholder { color: var(--text-muted); }
+
+/* ─── ROLE TOGGLE ────────────────────────────────────────────── */
+.role-toggle { display: flex; gap: 8px; }
+
+.role-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  font-family: 'Syne', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.role-btn:hover {
+  border-color: var(--green-500);
+  color: var(--green-700);
+}
+
+.role-btn.active {
+  background: var(--green-50);
+  border-color: var(--green-500);
+  color: var(--green-800);
+}
+
+/* ─── META ROW (login only) ──────────────────────────────────── */
 .auth-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .remember {
@@ -151,109 +221,93 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  font-family: 'Syne', 'Segoe UI', sans-serif;
+  font-size: 12px;
 }
 
-.remember input {
-  accent-color: var(--red);
-}
+.remember input { accent-color: var(--green-600); }
 
 .link {
-  color: var(--red);
+  color: var(--green-700);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 12px;
 }
 
 .link:hover {
+  color: var(--green-600);
   text-decoration: underline;
 }
 
+/* ─── ERROR BANNER ───────────────────────────────────────────── */
 .auth-error {
-  background: var(--red-soft);
-  color: var(--red-dark);
-  padding: 9px 12px;
-  border-radius: 8px;
+  background: var(--red-50);
+  color: var(--red-600);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
-  border: 1px solid rgba(230, 57, 70, 0.2);
+  border: 1px solid var(--red-100);
+  line-height: 1.5;
 }
 
+/* ─── SUBMIT BUTTON ──────────────────────────────────────────── */
 .auth-submit {
   margin-top: 4px;
-  padding: 12px 16px;
-  background: var(--red);
-  color: #ffffff;
+  padding: 13px 16px;
+  background: var(--green-700);
+  color: var(--white);
   border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  font-family: 'Syne', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s, transform 0.05s;
+  width: 100%;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+  letter-spacing: 0.01em;
 }
 
 .auth-submit:hover {
-  background: var(--red-dark);
+  background: var(--green-800);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 77, 46, 0.25);
 }
 
 .auth-submit:active {
-  transform: translateY(1px);
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 .auth-submit:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
-.role-toggle {
-  display: flex;
-  gap: 8px;
-}
-
-.role-btn {
-  flex: 1;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  background: #ffffff;
-  color: var(--muted);
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.role-btn:hover {
-  border-color: var(--red);
-  color: var(--red);
-}
-
-.role-btn.active {
-  background: var(--red-soft);
-  border-color: var(--red);
-  color: var(--red-dark);
-}
-
+/* ─── SWITCH PROMPT ──────────────────────────────────────────── */
 .auth-switch {
   text-align: center;
   font-size: 13px;
-  color: var(--muted);
-  margin: 22px 0 0;
+  color: var(--text-muted);
+  margin: 20px 0 0;
+  font-family: 'Syne', 'Segoe UI', sans-serif;
 }
 
 .link-button {
   background: none;
   border: none;
-  color: var(--red);
-  font-weight: 600;
+  color: var(--green-700);
+  font-family: 'Syne', 'Segoe UI', sans-serif;
+  font-weight: 700;
   cursor: pointer;
   padding: 0;
   font-size: 13px;
 }
 
-.link-button:hover {
-  text-decoration: underline;
-}
+.link-button:hover { text-decoration: underline; }
 
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
 @media (max-width: 480px) {
-  .auth-card {
-    padding: 28px 22px;
-  }
+  .auth-card { padding: 28px 20px; }
 }

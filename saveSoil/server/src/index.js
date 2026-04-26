@@ -34,9 +34,10 @@ app.use('/api/waste', wasteRoutes);
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 
 const PORT = process.env.PORT || 5000;
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/savesoil';
 
 mongoose
-  .connect(process.env.MONGODB_URI)
+  .connect(MONGODB_URI)
   .then(() => {
     console.log('MongoDB connected');
     app.listen(PORT, () => console.log(`Server listening on http://localhost:${PORT}`));
